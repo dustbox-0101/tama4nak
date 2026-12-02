@@ -1,4 +1,28 @@
 (() => {
+    if(u('nav').children().length < 1) {
+        //
+        async function getNav() {
+            const res = await fetch('/common/_nav.html');
+            if(!res.ok) {
+                throw new Error('メニュー無し');
+            }
+            const txt = await res.text();
+            //console.log(txt);
+            u('nav').html(txt);
+            //
+            u('#nav_icon').handle('click', function(e) {
+                const $svg = u('#nav_icon').find('path');
+                u('nav').toggleClass('visible');
+                if(u('nav').hasClass('visible')) {
+                    $svg.attr('fill', '#f00');
+                } else {
+                    $svg.attr('fill', null);
+                }
+            });
+            return txt;
+        }
+        getNav();
+    }
     u('a#upper').handle('click', function(e) {
         window.scroll({top: 0, behavior: 'smooth'});
     });
